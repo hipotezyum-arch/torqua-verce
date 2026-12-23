@@ -424,14 +424,43 @@ footer a:hover{color:var(--ink)}
 .cur-dot.hide{opacity:0!important}
 @media (hover:hover) and (pointer:fine){html.cur-on,html.cur-on *{cursor:none!important}}
 </style>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-2TL886320B"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-2TL886320B');
-</script>
+<style>
+/* Çerez onay bandı (KVKK Çerez Uygulamaları Hakkında Rehber'e göre: rıza öncesi analitik yok, Reddet = Kabul et kadar görünür) */
+.cz{position:fixed;left:50%;bottom:16px;z-index:120;width:min(1080px,calc(100% - 24px));transform:translate(-50%,calc(100% + 40px));transition:transform .55s cubic-bezier(.2,.8,.2,1);color:var(--ink);font-family:"Outfit",system-ui,sans-serif}
+.cz.on{transform:translate(-50%,0)}
+.cz[hidden]{display:none}
+.cz-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;align-items:center;padding:18px 18px 18px 24px;border-radius:22px;background:rgba(30,12,44,.95);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);box-shadow:0 24px 60px -18px rgba(0,0,0,.6),inset 0 0 0 1px rgba(232,208,176,.16);overflow:hidden}
+.cz-in::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--accent2),var(--accent))}
+.cz-t b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;font-weight:500;color:var(--accent2);margin-bottom:2px}
+.cz-t p{margin:0;font-size:14px;line-height:1.55;color:var(--mute);max-width:62ch}
+.cz-t a{color:var(--accent2);text-decoration:underline;text-underline-offset:3px}
+.cz-b{display:flex;gap:10px;align-items:center}
+.cz-b button{font:500 14px "Outfit",system-ui,sans-serif;min-height:44px;padding:0 20px;border-radius:999px;cursor:pointer;border:0;white-space:nowrap;transition:background .2s,color .2s,box-shadow .2s}
+.cz-g{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(232,208,176,.35)}
+.cz-g:hover{box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent2)}
+.cz-no,.cz-yes{background:var(--ink);color:#261131}
+.cz-no:hover,.cz-yes:hover{background:var(--accent2)}
+.cz-p{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cz-p[hidden]{display:none}
+.cz-k{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;background:rgba(250,248,245,.05);cursor:pointer}
+.cz-k b{display:block;font-size:14px;font-weight:500;color:var(--ink)}
+.cz-k span span{display:block;font-size:12.5px;line-height:1.45;color:var(--mute);margin-top:2px}
+.cz-k input{appearance:none;-webkit-appearance:none;flex:none;width:44px;height:26px;border-radius:999px;background:#3a1e49;position:relative;cursor:pointer;margin:0;transition:background .2s}
+.cz-k input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--ink);transition:transform .2s}
+.cz-k input:checked{background:var(--accent)}
+.cz-k input:checked::after{transform:translateX(18px)}
+.cz-k input:disabled{opacity:.6;cursor:not-allowed}
+.cz button:focus-visible,.cz a:focus-visible,.cz-k input:focus-visible,.czl:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
+.cz-save{background:var(--accent);color:#261131}
+.cz-save:hover{background:var(--accent2)}
+.legal{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;width:100%;padding-top:18px;margin-top:4px;border-top:1px solid var(--line);font-size:13px}
+.legal a,.czl{color:var(--mute);text-decoration:none}
+.legal a:hover,.czl:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.czl{background:none;border:0;padding:0;font:inherit;cursor:pointer}
+@media(max-width:900px){.cz-in{grid-template-columns:1fr}}
+@media(max-width:560px){.cz{bottom:10px}.cz-in{padding:16px 16px 16px 20px}.cz-t b{font-size:20px}.cz-b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.cz-b button{padding:0 8px;font-size:13px}.cz-b .cz-save{grid-column:1/-1}.cz-p{grid-template-columns:1fr}.legal a,.czl{display:inline-flex;align-items:center;min-height:44px}}
+@media (prefers-reduced-motion:reduce){.cz{transition:none}}
+</style>
 </head>
 <body>
 
@@ -645,6 +674,11 @@ footer a:hover{color:var(--ink)}
       <a href="https://www.youtube.com/@torquar-tr" target="_blank" rel="noopener">YouTube</a>
       <a href="https://www.behance.net/davutcona" target="_blank" rel="noopener">Behance</a>
     </nav>
+    <div class="legal">
+      <a href="/kvkk.html">KVKK Aydınlatma Metni</a>
+      <a href="/cerez-politikasi.html">Çerez Politikası</a>
+      <button type="button" class="czl" data-cerez-ac>Çerez tercihleri</button>
+    </div>
   </div>
 </footer>
 
@@ -684,6 +718,53 @@ footer a:hover{color:var(--ink)}
   var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target,n=+el.dataset.count,s=performance.now();co.unobserve(el);
     (function f(now){var p=Math.min((now-s)/1400,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(s)})},{threshold:.6});
   cs.forEach(function(c){co.observe(c)});
+})();
+</script>
+<div class="cz" id="cz" role="region" aria-label="Çerez tercihleri" hidden>
+  <div class="cz-in">
+    <div class="cz-t">
+      <b>Çerezleri siz seçin</b>
+      <p>Site, çalışması için zorunlu olan tercih kaydını kullanır. Ziyaretleri ölçen Google Analytics çerezlerini yalnızca onay verirseniz çalıştırırız. <a href="/cerez-politikasi.html">Çerez politikası</a> · <a href="/kvkk.html">Aydınlatma metni</a></p>
+    </div>
+    <div class="cz-b">
+      <button type="button" class="cz-g" id="czPref" aria-expanded="false" aria-controls="czp">Tercihler</button>
+      <button type="button" class="cz-no" id="czNo">Reddet</button>
+      <button type="button" class="cz-yes" id="czYes">Kabul et</button>
+      <button type="button" class="cz-save" id="czSave" hidden>Seçimi kaydet</button>
+    </div>
+    <div class="cz-p" id="czp" hidden>
+      <label class="cz-k"><input type="checkbox" role="switch" checked disabled><span><b>Zorunlu</b><span>Çerez tercihinizi hatırlar; kapatılamaz.</span></span></label>
+      <label class="cz-k"><input type="checkbox" role="switch" id="czIst"><span><b>İstatistik (Google Analytics)</b><span>Ziyaret sayısı ve sayfa kullanımını ölçer. Veriler Google'a, yurt dışına aktarılır.</span></span></label>
+    </div>
+  </div>
+</div>
+<script>
+/* Çerez onayı. Seçim localStorage'da "torquar-cerez" anahtarında, tarih ve metin sürümüyle tutulur.
+   Google Analytics (G-2TL886320B) yalnızca "İstatistik" onayından sonra yüklenir. */
+(function(){
+  var GA='G-2TL886320B',SURUM=1,gaYuklu=false;
+  var cz=document.getElementById('cz'),cp=document.getElementById('czp'),bP=document.getElementById('czPref'),bN=document.getElementById('czNo'),bY=document.getElementById('czYes'),bS=document.getElementById('czSave'),ist=document.getElementById('czIst');
+  var kayit=null;try{kayit=JSON.parse(localStorage.getItem('torquar-cerez'));if(kayit&&kayit.v!==SURUM)kayit=null}catch(e){}
+  window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments)};
+  gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  function gaSil(){var h=location.hostname,d=['', h, '.'+h, '.'+h.replace(/^www\./,'')];document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(/^_ga|^_gid|^_gat/.test(n))d.forEach(function(x){document.cookie=n+'=; Max-Age=0; path=/'+(x?'; domain='+x:'')})})}
+  function uygula(k){
+    if(k&&k.istatistik){
+      if(!gaYuklu){gaYuklu=true;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.appendChild(s);gtag('js',new Date())}
+      gtag('consent','update',{analytics_storage:'granted'});gtag('config',GA);
+    }else{if(gaYuklu)gtag('consent','update',{analytics_storage:'denied'});window['ga-disable-'+GA]=true;gaSil()}
+    if(k&&k.istatistik)window['ga-disable-'+GA]=false;
+  }
+  function ac(){cz.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){cz.classList.add('on')})})}
+  function kapat(){cz.classList.remove('on');setTimeout(function(){cz.hidden=true},560)}
+  function kaydet(i){kayit={v:SURUM,zorunlu:true,istatistik:!!i,tarih:new Date().toISOString()};try{localStorage.setItem('torquar-cerez',JSON.stringify(kayit))}catch(e){}uygula(kayit);kapat()}
+  bY.addEventListener('click',function(){kaydet(true)});
+  bN.addEventListener('click',function(){kaydet(false)});
+  bS.addEventListener('click',function(){kaydet(ist.checked)});
+  bP.addEventListener('click',function(){var o=cp.hidden;cp.hidden=!o;bS.hidden=!o;bP.setAttribute('aria-expanded',o);if(o)ist.focus()});
+  document.querySelectorAll('[data-cerez-ac]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();ist.checked=!!(kayit&&kayit.istatistik);cp.hidden=false;bS.hidden=false;bP.setAttribute('aria-expanded','true');ac()})});
+  uygula(kayit);
+  if(!kayit)setTimeout(ac,700);
 })();
 </script>
 </body>
